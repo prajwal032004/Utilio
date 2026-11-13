@@ -13,6 +13,7 @@ try {
   const theme = page.getByRole("combobox", { name: /Colour theme/ });
   await theme.selectOption("dark");
   await page.reload();
+  await page.waitForFunction(()=>document.querySelector(".device-grid select:not(:disabled)")&&document.documentElement.dataset.theme==="dark");
   assert.equal(await theme.inputValue(), "dark");
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   await page.getByRole("combobox", { name: /Motion/ }).selectOption("reduce");

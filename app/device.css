@@ -455,3 +455,4 @@ html[data-motion="reduce"] .image-wave-front {
     grid-template-columns: 1fr;
   }
 }
+footer nav{flex-wrap:wrap;max-width:100%}

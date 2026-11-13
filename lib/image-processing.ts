@@ -7,6 +7,8 @@ export type ImageOptions = {
   format: string;
   quality: number;
   watermark: string;
+  frame?: import("./image-presets").OutputFrame;
+  grade?: import("./photo-settings").PhotoGrade;
 };
 export type ImageResult = { blob: Blob; width: number; height: number };
 export type ImageAsset = {
@@ -40,7 +42,8 @@ export async function loadImage(file: File): Promise<ImageAsset> {
   const type = (await renderer()).signature(
     new Uint8Array(await file.slice(0, 12).arrayBuffer()),
   );
-  if (!type) throw new Error("Choose a PNG, JPEG or WebP image.");
+  if (!type)
+    throw new Error("Choose a PNG, JPEG, WebP, GIF, BMP or AVIF image.");
   const metadata = imageMetadata(
     new Uint8Array(await file.slice(0, 256 * 1024).arrayBuffer()),
   );
@@ -84,6 +87,7 @@ export async function processImage(
   file: File,
   options: ImageOptions,
   signal?: AbortSignal,
+  report?: (percent: number, label: string) => void,
 ): Promise<ImageResult> {
   signal?.throwIfAborted();
   if (
@@ -97,8 +101,14 @@ export async function processImage(
       return await new Promise<ImageResult>((resolve, reject) => {
         abort = () => reject(new DOMException("Preview changed", "AbortError"));
         signal?.addEventListener("abort", abort, { once: true });
-        worker.onmessage = ({ data }) =>
-          data.error ? reject(new Error(data.error)) : resolve(data.result);
+        worker.onmessage = ({ data }) => {
+          if (Number.isFinite(data.progress)) {
+            report?.(data.progress, data.label);
+            return;
+          }
+          if (data.error) reject(new Error(data.error));
+          else resolve(data.result);
+        };
         worker.onerror = () =>
           reject(
             new Error(
@@ -112,7 +122,7 @@ export async function processImage(
       if (abort) signal?.removeEventListener("abort", abort);
     }
   }
-  const result = await (await renderer()).renderFile(file, options);
+  const result = await (await renderer()).renderFile(file, options, report);
   signal?.throwIfAborted();
   return result;
 }

@@ -23,7 +23,8 @@ const browser = await chromium.launch({
 });
 try {
   const page = await browser.newPage();
-  await page.goto(base + "/trim-audio");
+  page.setDefaultTimeout(30000);
+  await page.goto(base + "/trim-audio/");
   const ie = page.locator(".ie");
   await ie
     .locator("input[type=file]")
@@ -42,7 +43,8 @@ try {
   assert.ok(
     Math.abs(out.readUInt32LE(40) / (2 * channels * sampleRate) - 0.3) < 0.001,
   );
-  await page.goto(base + "/video-frame");
+  console.log('Audio export passed');
+  await page.goto(base + "/video-frame/");
   const encoded = await page.evaluate(async () => {
     const canvas = document.createElement("canvas");
     canvas.width = 96;

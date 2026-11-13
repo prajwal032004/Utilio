@@ -323,15 +323,16 @@ export default function MediaEditor({ tool }: { tool: string }) {
                   preload="auto"
                   onLoadedData={(e) => {
                     const v = e.currentTarget;
-                    if (!Number.isFinite(v.duration) || !v.videoWidth) {
+                    if (!v.videoWidth) {
                       mediaError();
                       return;
                     }
-                    setDuration(v.duration);
+                    setDuration(Number.isFinite(v.duration) ? v.duration : 0);
                     setDimensions(v.videoWidth + " × " + v.videoHeight);
                     setReady(true);
                     setBusy("");
                   }}
+                  onDurationChange={(e) => {const n=e.currentTarget.duration;if(Number.isFinite(n))setDuration(n)}}
                   onTimeUpdate={(e) => setPosition(e.currentTarget.currentTime)}
                   onSeeking={() => setReady(false)}
                   onSeeked={() => setReady(true)}
@@ -364,6 +365,7 @@ export default function MediaEditor({ tool }: { tool: string }) {
                   <label>
                     Frame time <output>{time(position)}</output>
                     <input
+                      disabled={duration <= 0}
                       aria-label="Frame time"
                       type="range"
                       min="0"

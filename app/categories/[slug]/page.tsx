@@ -1,3 +1,5 @@
+import PdfLibrary from "../../../components/PdfLibrary";
+import ImageLibrary from "../../../components/ImageLibrary";
 import { notFound } from "next/navigation";
 import { tools, categories, categoryMap } from "../../../lib/registry";
 import { ToolCard } from "../../../components/Cards";
@@ -27,13 +29,19 @@ export default async function Page({ params }: Props) {
       </nav>
       <h1>{c.name}</h1>
       <p className="lead">{c.description}</p>
-      <div className="toolgrid">
-        {tools
-          .filter((t) => t.category === slug)
-          .map((t) => (
-            <ToolCard key={t.slug} t={t} />
-          ))}
-      </div>
+      {slug === "pdf" ? (
+        <PdfLibrary />
+      ) : slug === "image" ? (
+        <ImageLibrary />
+      ) : (
+        <div className="toolgrid">
+          {tools
+            .filter((t) => t.category === slug)
+            .map((t) => (
+              <ToolCard key={t.slug} t={t} />
+            ))}
+        </div>
+      )}
     </div>
   );
 }

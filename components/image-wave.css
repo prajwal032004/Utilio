@@ -1,0 +1,121 @@
+.image-wave {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  z-index: 2;
+  border-radius: inherit;
+  contain: paint;
+  background: linear-gradient(
+    135deg,
+    rgba(9, 45, 107, 0.44),
+    rgba(22, 102, 182, 0.34)
+  );
+  backdrop-filter: blur(4px) saturate(0.72);
+  -webkit-backdrop-filter: blur(4px) saturate(0.72);
+}
+.image-wave-meter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.32em;
+  color: #fff;
+  text-align: center;
+  line-height: 1.1;
+  text-shadow:
+    0 1px 7px #122b56,
+    0 2px 14px #15294c;
+}
+.image-wave-meter b {
+  font: 650 clamp(16px, 3.3vw, 38px)/1 var(--display, system-ui);
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+.image-wave-meter b small {
+  font: 500 0.48em/1 var(--sans, system-ui);
+  margin-left: 0.14em;
+}
+.image-wave-meter > span {
+  font: 600 clamp(9px, 1vw, 13px)/1.2 var(--sans, system-ui);
+  background: #102749a8;
+  padding: 4px 8px;
+  border-radius: 12px;
+  max-width: 92%;
+}
+.image-wave-front {
+  position: absolute;
+  left: 0;
+  top: -4%;
+  height: 108%;
+  width: 65%;
+  max-width: none;
+  opacity: 0.9;
+  animation: utlio-image-wave 2.9s cubic-bezier(0.48, 0.04, 0.42, 0.96) infinite;
+  will-change: transform;
+}
+.wave-preview {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin: 12px 0;
+  background: var(--ie-tint, #f4f3f7);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.wave-surface {
+  position: relative;
+  display: block;
+  line-height: 0;
+  overflow: hidden;
+  max-width: 100%;
+  border-radius: inherit;
+}
+.wave-surface > img {
+  display: block;
+  max-width: 100%;
+  max-height: min(54vh, 470px);
+  width: auto;
+  height: auto;
+}
+.wave-empty {
+  width: min(100%, 384px);
+  aspect-ratio: 1;
+  background:
+    radial-gradient(ellipse at 25% 65%, #6e7192, transparent 65%),
+    radial-gradient(ellipse at 88% 23%, #60918f, transparent 60%), #423e66;
+}
+.gen-output img {
+  animation: utlio-image-reveal 0.32s ease-out;
+}
+@keyframes utlio-image-wave {
+  0% {
+    transform: translate3d(-105%, 0, 0);
+  }
+  100% {
+    transform: translate3d(160%, 0, 0);
+  }
+}
+@keyframes utlio-image-reveal {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .image-wave .image-wave-front {
+    animation: none !important;
+    transform: translateX(42%);
+    will-change: auto;
+    opacity: 0.48;
+  }
+  .gen-output img {
+    animation: none !important;
+  }
+}

@@ -1,9 +1,11 @@
+import FullscreenLinks from '../components/FullscreenLinks';
 import { Consent } from "../components/Consent";
 import type { Metadata } from "next";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/manrope";
 import "./tailwind.css";
 import "./style.css";
+import "./device.css";
 import Shell, { Footer } from "../components/Shell";
 import { origin } from "../lib/registry";
 export const metadata: Metadata = {
@@ -22,7 +24,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{document.documentElement.dataset.theme=localStorage.getItem('utlio:theme')||'light'}catch{}",
+              "try{var p=JSON.parse(localStorage.getItem('utlio:device')||'{}')||{},t=p.theme||localStorage.getItem('utlio:theme')||'system';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;document.documentElement.dataset.motion=p.motion||'system'}catch{}",
           }}
         />
       </head>
@@ -30,7 +32,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a href="#main" className="skip">
           Skip to content
         </a>
-        <Shell />
+        <FullscreenLinks/><Shell />
         <main id="main">{children}</main>
         <Footer />
         <Consent />

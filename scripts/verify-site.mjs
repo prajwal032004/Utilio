@@ -37,11 +37,21 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const origin = "http://127.0.0.1:" + server.address().port;
+if(process.env.UTLIO_TEST_EDITORS==="1"){
+ process.env.UTLIO_IMAGE_TEST_URL=origin+"/tools/image-studio/";
+ process.env.UTLIO_MEDIA_TEST_BASE=origin+"/tools";
+ process.env.UTLIO_TEST_URL=origin;
+ await import("../tests/image-workspace.mjs");
+ await import("../tests/media-workspace.mjs");
+ await import("../tests/pdf-browser.mjs");
+}
 const browser = await chromium.launch({
   channel: process.env.UTLIO_BROWSER_CHANNEL || "chrome",
 });
 try {
-  const page = await browser.newPage();
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  page.setDefaultTimeout(20000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   for (const width of [1440, 768, 390, 320]) {
@@ -60,6 +70,7 @@ try {
     path: path.join(process.env.TEMP || ".", "utlio-dashboard.png"),
     fullPage: true,
   });
+  console.log("Dashboard overflow and screenshot checks passed");
   await page.keyboard.press("Control+k");
   await page
     .getByRole("textbox", { name: "Search tools" })
@@ -88,6 +99,7 @@ try {
     axe.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
     [],
   );
+  console.log('Navigation, accessibility, bookmarks and filters passed; checking offline shell');
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });

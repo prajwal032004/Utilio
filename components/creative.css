@@ -1,0 +1,127 @@
+.image-entrypoints{margin:22px auto 0;max-width:700px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}.image-entrypoints a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ie-border);background:var(--ie-bg);border-radius:7px;padding:6px 9px;font-size:12px}.image-entrypoints a:hover{border-color:var(--ie-accent)}.image-entrypoints a.image-browse{width:100%;justify-content:center;background:none;border:0;color:var(--ie-accent);font-weight:600}
+.palette-analysis {
+  padding: 10px 0;
+}
+.palette-analysis > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0;
+}
+.palette-analysis button {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.palette-analysis button span {
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+}
+.creative-nav,
+.creative-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.creative-nav {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--ie-border);
+  background: var(--ie-tint);
+}
+.creative-nav button {
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.creative-nav button[aria-pressed="true"],
+.creative-tools button[aria-pressed="true"] {
+  background: var(--ie-soft);
+  color: var(--ie-accent);
+  border-color: var(--ie-accent);
+}
+.creative-panel {
+  padding: 18px;
+  min-width: 0;
+}
+.creative-panel h3 {
+  margin: 0;
+}
+.creative-panel p {
+  color: var(--ie-muted);
+  font-size: 13px;
+  margin: 6px 0;
+}
+.creative-tools {
+  margin: 12px 0;
+}
+.creative-tools label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.retouch-stage {
+  display: grid;
+  place-items: center;
+  background: var(--ie-tint);
+  border: 1px solid var(--ie-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.retouch-stage canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 62vh;
+  touch-action: none;
+  cursor: crosshair;
+}
+.photo-controls {
+  padding: 8px 0;
+  border-block: 1px solid var(--ie-border);
+}
+.photo-controls summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+.photo-controls label {
+  margin: 8px 0;
+}
+.photo-controls output {
+  float: right;
+}
+.photo-controls input[type="range"] {
+  width: 100%;
+}
+.creative-start {
+  margin-left: 8px;
+}
+.ie .studio-file-note {
+  font-size: 12px;
+  color: var(--ie-muted);
+  margin: 8px 18px;
+}
+.studio-mode-wrap {
+  min-width: 0;
+}
+.creative-toolbar {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.creative-nav .active-label {
+  font-weight: 650;
+}
+.ie .creative-nav svg {
+  flex: none;
+}
+.creative-tools button,
+.creative-nav button {
+  min-height: 36px;
+}

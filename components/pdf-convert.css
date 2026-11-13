@@ -1,0 +1,208 @@
+.pc-tool {
+  color: var(--ink, #22263c);
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #dae0e7);
+  border-radius: 15px;
+  overflow: hidden;
+}
+.pc-tool header,
+.pc-tool header div,
+.pc-tool header small,
+.pc-drop,
+.pc-settings,
+.pc-files li,
+.pc-output,
+.pc-tabs,
+.pc-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pc-tool header,
+.pc-output {
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line, #dbe0e7);
+}
+.pc-tool small,
+.pc-note {
+  color: var(--muted, #627084);
+  font-size: 12px;
+}
+.pc-tool button,
+.pc-tool select,
+.pc-tool input:not([type="range"]),
+.pc-tool textarea {
+  color: inherit;
+  background: var(--surface, #fff);
+  font: inherit;
+  border-radius: 7px;
+  border: 1px solid var(--line, #d3d9e3);
+  padding: 7px 11px;
+}
+.pc-tool button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.pc-tool button:disabled {
+  opacity: 0.5;
+}
+.pc-tool button.pc-primary {
+  background: #6346b6;
+  border-color: #6346b6;
+  color: white;
+}
+.pc-tool :focus-visible {
+  outline: 3px solid #9b87df;
+  outline-offset: 2px;
+}
+.pc-drop {
+  margin: 15px;
+  border: 1.5px dashed #b9adce;
+  border-radius: 10px;
+  background: #9273d409;
+  padding: 22px;
+  color: inherit;
+}
+.pc-drop > svg {
+  color: #7355bf;
+}
+.pc-drop > div,
+.pc-files li > div,
+.pc-output > div,
+.pc-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.pc-drop > button,
+.pc-files li > div {
+  margin-right: 0;
+}
+.pc-drop > div,
+.pc-files li > div {
+  flex: 1;
+}
+.pc-over {
+  background: #9273d422;
+}
+.pc-files {
+  padding: 0 16px;
+  margin: 0;
+  list-style: none;
+  max-height: 200px;
+  overflow: auto;
+}
+.pc-files li {
+  padding: 7px 0;
+  border-top: 1px solid var(--line, #dae0e7);
+}
+.pc-files li strong,
+.pc-output strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.pc-settings {
+  padding: 14px 16px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+.pc-settings label,
+.pc-text {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pc-settings input,
+.pc-settings select {
+  min-width: 0;
+  max-width: 220px;
+}
+.pc-note,
+.pc-error {
+  margin: 0;
+  padding: 8px 18px 12px;
+  line-height: 1.5;
+}
+.pc-error {
+  background: #fff1ea;
+  color: #8a3029;
+  font-size: 13px;
+}
+.pc-status {
+  padding: 10px 16px;
+  background: #947ac515;
+  font-size: 13px;
+}
+.pc-status button {
+  margin-left: auto;
+}
+.pc-tabs {
+  padding: 8px 14px;
+  border-block: 1px solid var(--line, #dbe0e7);
+}
+.pc-tabs button {
+  border: 0;
+}
+.pc-tabs button[aria-pressed="true"] {
+  color: #6f4bc0;
+  background: #9273d41a;
+}
+.pc-image {
+  display: block;
+  max-width: 100%;
+  max-height: 450px;
+  margin: 12px auto;
+  object-fit: contain;
+}
+.pc-text {
+  padding: 13px 16px;
+}
+.pc-tool textarea {
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.pc-tool input[type="file"][hidden] {
+  display: none;
+}
+.pc-settings input[type="range"] {
+  accent-color: #654aba;
+}
+.pc-preview {
+  min-width: 0;
+}
+@media (max-width: 560px) {
+  .pc-drop {
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+  .pc-drop > button {
+    width: 100%;
+  }
+  .pc-settings label {
+    width: 100%;
+  }
+  .pc-settings select,
+  .pc-settings input {
+    max-width: none;
+  }
+  .pc-output {
+    flex-wrap: wrap;
+  }
+  .pc-tool header {
+    padding: 10px;
+  }
+  .pc-tool header strong {
+    font-size: 14px;
+  }
+}

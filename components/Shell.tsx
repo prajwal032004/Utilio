@@ -1,36 +1,23 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import * as D from "@radix-ui/react-dialog";
-import {
-  Search,
-  Moon,
-  Sun,
-  Grid2X2,
-  Bookmark,
-  ArrowUpRight,
-  Command,
-  CornerDownLeft,
-  X,
-  Monitor,
-  ShieldCheck,
-} from "lucide-react";
-import { clearActivity } from "../lib/activity";
+import {Search,ArrowUpRight,CornerDownLeft,X} from "lucide-react";
+
 import Install from "./Install";
+import Navigation from "./Navigation";
 import Brand from "./Brand";
-import { index, readList, type Entry } from "../lib/local";
+import { index, type Entry } from "../lib/local";
 export function launchSearch() {
   window.dispatchEvent(new Event("utlio-search"));
 }
 export default function Shell() {
   const [open, setOpen] = useState(false),
-    [dark, setDark] = useState(false),
     [all, setAll] = useState<Entry[]>([]),
     [q, setQ] = useState(""),
     [pos, setPos] = useState(0),
     [error, setError] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    setDark(document.documentElement.dataset.theme === "dark");
     let previous: Element | null = null;
     const show = () => {
       previous = document.activeElement;
@@ -48,8 +35,6 @@ export default function Shell() {
     window.addEventListener("utlio-search", show);
     window.addEventListener("utlio-close", close);
     window.addEventListener("keydown", hot);
-    if ("serviceWorker" in navigator && process.env.NODE_ENV === "production")
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
     return () => {
       window.removeEventListener("utlio-search", show);
       window.removeEventListener("utlio-close", close);
@@ -75,40 +60,7 @@ export default function Shell() {
     .slice(0, 24);
   return (
     <>
-      <header className="top">
-        <div className="navwrap">
-          <Brand />
-          <span className="navline" />
-          <a href="/directory/" className="navlink">
-            <Grid2X2 size={15} /> All tools
-          </a>
-          <a href="/collection/" className="navlink">
-            <Bookmark size={15} /> My toolkit
-          </a>
-          <div className="navright">
-            <button className="navsearch" onClick={launchSearch}>
-              <Search size={15} /> <span>Find a tool</span>
-              <kbd>⌘ K</kbd>
-            </button>
-            <button
-              className="theme iconbtn"
-              aria-label={dark ? "Use light theme" : "Use dark theme"}
-              onClick={() => {
-                const next = !dark;
-                setDark(next);
-                document.documentElement.dataset.theme = next
-                  ? "dark"
-                  : "light";
-                try {
-                  localStorage.setItem("utlio:theme", next ? "dark" : "light");
-                } catch {}
-              }}
-            >
-              {dark ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-          </div>
-        </div>
-      </header>
+      <Navigation search={launchSearch} />
       <D.Root open={open} onOpenChange={setOpen}>
         <D.Portal>
           <D.Overlay className="overlay" />
@@ -203,11 +155,13 @@ export function Footer() {
       </div>
       <nav>
         <Install />
-        {["About", "Privacy", "Terms", "Contact", "Cookies"].map((n) => (
-          <a key={n} href={"/" + n.toLowerCase() + "/"}>
-            {n}
-          </a>
-        ))}
+        {["About", "Privacy", "Terms", "Contact", "Cookies", "Settings"].map(
+          (n) => (
+            <a key={n} href={"/" + n.toLowerCase() + "/"}>
+              {n}
+            </a>
+          ),
+        )}
       </nav>
     </footer>
   );
@@ -217,31 +171,5 @@ export function HeroSearch() {
     <button className="herosearch" onClick={launchSearch}>
       <Search size={18} /> Search tools… <kbd>⌘ K</kbd>
     </button>
-  );
-}
-export function Preferences() {
-  const [note, setNote] = useState("");
-  return (
-    <>
-      <button
-        className="secondary"
-        onClick={() => {
-          try {
-            void clearActivity().catch(() => {});
-            Object.keys(localStorage)
-              .filter((k) => k.startsWith("utlio:"))
-              .forEach((k) => localStorage.removeItem(k));
-            setNote(
-              "Local preferences and saved tools cleared. Reload to apply the default theme.",
-            );
-          } catch {
-            setNote("Storage is unavailable in this browser.");
-          }
-        }}
-      >
-        Clear local preferences
-      </button>
-      <p role="status">{note}</p>
-    </>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import ImageWave from "./ImageWave";
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import {
@@ -20,6 +21,7 @@ export default function ImageViewer({
   crop,
   onCrop,
   working,
+  progress,
   startCrop = false,
 }: {
   asset: ImageAsset;
@@ -27,6 +29,7 @@ export default function ImageViewer({
   crop: Crop;
   onCrop: (crop: Crop) => void;
   working: boolean;
+  progress: { percent: number; label: string };
   startCrop?: boolean;
 }) {
   const [mode, setMode] = useState<"output" | "compare" | "crop">(
@@ -270,6 +273,9 @@ export default function ImageViewer({
             alt={isCrop ? "Original image to crop" : "Processed image preview"}
             draggable={false}
           />
+          {working && (
+            <ImageWave progress={progress.percent} label={progress.label} />
+          )}
           {isCompare && (
             <>
               <div
@@ -299,7 +305,11 @@ export default function ImageViewer({
             <span>Output</span>
           </div>
         )}
-        {working && <span className="ie-render">Rendering preview…</span>}
+        {working && (
+          <span role="status" className="sr">
+            Rendering preview…
+          </span>
+        )}
       </div>
       {mode === "compare" && (
         <label className="ie-compare-slider">

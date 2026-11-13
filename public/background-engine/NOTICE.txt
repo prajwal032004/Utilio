@@ -1,0 +1,14 @@
+# Browser AI asset notices
+
+U²-NetP is the lightweight pretrained salient-object model from Xuebin Qin, Zichen Zhang, Chenyang Huang, Masood Dehghan, Osmar R. Zaiane, and Martin Jagersand (Pattern Recognition, 2020). The original project and model are distributed under Apache License 2.0. See U2NET-LICENSE.txt and https://github.com/xuebinqin/U-2-Net.
+
+The unmodified ONNX conversion is the 4,574,861-byte u2netp.onnx release asset distributed by Daniel Gatis and the rembg contributors under their MIT-licensed project. See REMBG-LICENSE.txt. Source: https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx . SHA-256: 309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8.
+
+ONNX Runtime Web 1.22.0 by Microsoft Corporation runs the model locally via WebAssembly. The distribution uses unmodified runtime modules copied from the npm package. See /ai-runtime/LICENSE.txt and /ai-runtime/ThirdPartyNotices.txt. Source: https://github.com/microsoft/onnxruntime/tree/v1.22.0.
+
+The model estimates the most salient subject at 320 × 320. Reflective and translucent items, fine hair, multiple overlapping subjects and crowded scenes can require manual correction. The editor preserves source resolution for compositing. Files and user masks stay in memory. The browser can cache the model, runtime and application assets.
+
+Detailed mode uses the full pretrained U²-Net model from the same Apache-2.0 project and the same MIT-licensed rembg release. The unmodified 175,997,641-byte ONNX file is streamed on explicit Detailed selection from a pinned Hugging Face mirror, SHA-256 checked before inference, and cached locally. No image data is sent to the model host.
+Original: https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx
+Pinned mirror: https://huggingface.co/skillsafe-ai/u2net/resolve/b426819c997097f2c60486115ec304ecdafbe6ce/u2net.onnx
+SHA-256: 8d10d2f3bb75ae3b6d527c77944fc5e7dcd94b29809d47a739a7a728a912b491.

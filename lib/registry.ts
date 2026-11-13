@@ -1,3 +1,5 @@
+import {pdfUtilities} from './pdf-library';
+import { imageTools } from "./image-tools";
 import { categories as baseCategories, tools as baseTools } from "./catalog";
 const pdf = [
   [
@@ -31,34 +33,6 @@ const pdf = [
     "Move pages across documents in a single workspace.",
   ],
 ];
-const image = [
-  [
-    "image-studio",
-    "Image Studio",
-    "Fine-tune, transform and export images in batches.",
-  ],
-  [
-    "compress-image",
-    "Compress image",
-    "Adjust quality and compare the encoded image before saving.",
-  ],
-  [
-    "resize-image",
-    "Resize image",
-    "Scale images to new dimensions and preview the results.",
-  ],
-  ["crop-image", "Crop image", "Choose the portion of an image to keep."],
-  [
-    "convert-image",
-    "Convert image",
-    "Export images in a supported browser format.",
-  ],
-  [
-    "watermark-image",
-    "Watermark image",
-    "Add a text watermark before exporting.",
-  ],
-];
 export const categories = [
   {
     slug: "pdf",
@@ -80,7 +54,7 @@ export const categories = [
 export const tools = [
   ...[
     [pdf, "pdf"],
-    [image, "image"],
+    [imageTools.map((t) => [t.slug, t.name, t.description]), "image"],
   ].flatMap(([rows, cat]) =>
     (rows as string[][]).map(([slug, name, description]) => ({
       slug,
@@ -112,6 +86,7 @@ export const tools = [
         ? "Choose a short sound and trim its start and end."
         : "Open a video and seek to the frame you want to save.",
   })),
+  ...pdfUtilities.map(t=>({...t,category:'pdf',keywords:[t.group,t.name],example:t.description})),
   ...baseTools,
 ];
 export const toolMap = new Map(tools.map((t) => [t.slug, t]));

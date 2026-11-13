@@ -1,4 +1,5 @@
 "use client";
+import {clearOptionalCookies} from '../lib/storage-settings';
 import { useEffect, useState } from "react";
 const ga = process.env.NEXT_PUBLIC_GA_ID,
   ads = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
@@ -43,17 +44,36 @@ export function Consent({ settings = false }: { settings?: boolean }) {
           ads,
       );
   }, [choice]);
-  if (!ready || (!ga && !ads) || (choice && !settings)) return null;
+  if (!ready) return null;
+  if (!ga && !ads)
+    return settings ? (
+      <p>
+        Optional analytics and advertising are disabled in this installation.
+      </p>
+    ) : null;
+  if (choice && !settings) return null;
   const save = (value: Choice) => {
     try {
       localStorage.setItem("utlio:consent", value);
     } catch {}
+    if(value==='decline')clearOptionalCookies();
     setChoice(value);
     if (settings) location.reload();
   };
   return (
     <aside className="consent">
       <strong>Optional cookies</strong>
+      {settings && (
+        <p>
+          Current choice:{" "}
+          {choice === "allow"
+            ? "Allowed"
+            : choice === "decline"
+              ? "Declined"
+              : "Undecided"}
+          .
+        </p>
+      )}
       <p>
         Allow configured analytics and advertising services to load? Your choice
         is saved on this device.

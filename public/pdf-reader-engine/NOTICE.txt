@@ -1,0 +1,1 @@
+The local qpdf engine and JavaScript loader are distributed from pdfstudio 0.4.0 (https://www.npmjs.com/package/pdfstudio/v/0.4.0), under Apache-2.0. Upstream qpdf is developed at https://github.com/qpdf/qpdf and licensed under Apache-2.0. See LICENSE.txt. The module is loaded only for structural compression and AES-256 password protection.

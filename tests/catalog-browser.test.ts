@@ -144,7 +144,7 @@ async function main() {
       const queue = tools.slice();
       let verified = 0;
       await Promise.all(
-        Array.from({ length: 4 }, async () => {
+        Array.from({ length: 8 }, async () => {
           const tab = await ctx.newPage();
           try {
             for (let t = queue.pop(); t; t = queue.pop()) {
@@ -155,12 +155,15 @@ async function main() {
               assert.equal(response?.status(), 200, t.slug);
               const expected =
                 spec.expected + (spec.outputUnit ? " " + spec.outputUnit : "");
-              await tab.waitForFunction(
+              try {await tab.waitForFunction(
                 (value) =>
                   document.querySelector(".util-resultbox pre")?.textContent ===
                   value,
                 expected,
-              );
+                { polling: 100, timeout: 45000 }
+              );} catch(err) {
+                throw Error(t.slug+" expected "+JSON.stringify(expected)+" but got "+JSON.stringify(await tab.locator(".util-resultbox").allTextContents())+" at "+tab.url(),{cause:err})
+              }
               verified++;
               if (verified % 100 === 0)
                 console.log(
@@ -192,3 +195,4 @@ main().catch((err) => {
   console.error(err);
   process.exitCode = 1;
 });
+

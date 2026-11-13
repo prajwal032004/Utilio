@@ -1,6 +1,8 @@
 "use client";
+import ImageToolIcon from './ImageToolIcon';
 import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
 import { useToolFilter } from "./ToolFilter";
+import {devicePrefs} from "../lib/device";
 import { recordVisit } from "../lib/activity";
 import { useState, useEffect } from "react";
 import {
@@ -80,7 +82,7 @@ export function ToolCard({ t }: { t: Entry }) {
     <article className={"toolcard tone" + (i % 6)}>
       <a href={"/tools/" + t.slug + "/"}>
         <span className="glyph">
-          <Icon size={21} />
+          {t.category==='image'?<ImageToolIcon slug={t.slug}/>:<Icon size={21} />}
         </span>
         <div>
           <h3>{t.name}</h3>
@@ -137,6 +139,7 @@ export function FeaturedTools({ items }: { items: Entry[] }) {
 }
 export function Track({ slug }: { slug: string }) {
   useEffect(() => {
+    if(!devicePrefs().history)return;
     recordVisit(slug).catch(() => {});
     try {
       localStorage.setItem(

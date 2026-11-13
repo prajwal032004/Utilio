@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { chromium } from '@playwright/test'
+import sharp from 'sharp'
+const origin=process.env.UTLIO_TEST_URL||'http://127.0.0.1:3021'
+const browser=await chromium.launch({channel:'chrome',headless:true})
+try {
+  const page=await browser.newPage()
+  page.setDefaultTimeout(90000)
+  await page.goto(origin+'/tools/ai-upscale-image/',{waitUntil:'domcontentloaded',timeout:150000})
+  const input=await sharp({create:{width:65,height:43,channels:4,background:'#8877dd'}}).png().toBuffer()
+  await page.getByLabel('Choose images').setInputFiles({name:'fixture.png',mimeType:'image/png',buffer:input})
+  const lab=page.getByRole('region',{name:'AI image lab'})
+  await lab.getByRole('button',{name:'Upscale 3×'}).click()
+  await lab.getByRole('img',{name:'AI processed result'}).waitFor()
+  await lab.getByRole('button',{name:'Show original'}).click()
+  await lab.getByRole('img',{name:'Original image'}).waitFor()
+  await lab.getByRole('button',{name:'Show result'}).click()
+  const [download]=await Promise.all([page.waitForEvent('download'),lab.getByRole('link',{name:'Download PNG'}).click()])
+  const meta=await sharp(await readFile(await download.path())).metadata()
+  assert.deepEqual([meta.width,meta.height],[195,129])
+  await lab.getByRole('button',{name:'Remove object',exact:true}).click()
+  const mask=lab.getByRole('img',{name:'Image to retouch'})
+  await mask.waitFor()
+  const brush=lab.getByLabel(/Object removal mask/)
+  await brush.focus();await page.keyboard.press('ArrowRight');await page.keyboard.press('Space')
+  assert.equal(await lab.getByRole('button',{name:'Fill selection'}).isEnabled(),true)
+  await lab.getByRole('button',{name:'Undo stroke'}).click()
+  assert.equal(await lab.getByRole('button',{name:'Fill selection'}).isEnabled(),false)
+  await lab.getByRole('button',{name:'Style transfer',exact:true}).click()
+  await lab.getByRole('button',{name:'Apply mosaic style'}).click()
+  await lab.getByRole('button',{name:'Use in studio'}).click()
+  await lab.waitFor({state:'hidden'})
+  await page.goto(origin+'/tools/ai-expand-image/',{waitUntil:'domcontentloaded'})
+  await page.getByLabel('Choose images').setInputFiles({name:'frame.png',mimeType:'image/png',buffer:input})
+  await lab.getByRole('checkbox',{name:'left',exact:true}).uncheck()
+  await lab.getByRole('checkbox',{name:'bottom',exact:true}).uncheck()
+  await lab.getByRole('button',{name:'Generate edges'}).click()
+  const generated=lab.getByRole('img',{name:'AI processed result'})
+  await generated.waitFor({timeout:180000})
+  assert.deepEqual(await generated.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[75,49])
+  console.log('AI studio route, PNG download, before/after, keyboard mask, undo and edited-copy handoff passed.')
+}finally{await browser.close()}

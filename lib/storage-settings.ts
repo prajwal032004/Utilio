@@ -1,0 +1,3 @@
+/** Only cookies explicitly used by configured UTLIO optional integrations. */
+export function clearOptionalCookies(){const names=document.cookie.split(';').map(part=>part.split('=')[0].trim()).filter(n=>/^(_ga($|_)|_gid$|_gat($|_)|_gcl_au$|__gads$|__gpi$|__eoi$)/.test(n));const host=location.hostname.split('.');const paths=['/',location.pathname];for(const name of names){for(const path of paths){const expired=name+'=; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path='+path;document.cookie=expired;for(let i=0;i<host.length-1;i++)document.cookie=expired+'; domain=.'+host.slice(i).join('.')}}return names.length}
+

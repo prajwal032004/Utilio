@@ -1,4 +1,6 @@
 import { toolBySlug } from "../../../lib/catalog";
+import { pdfBySlug } from "../../../lib/pdf-library";
+import { imageToolMap } from "../../../lib/image-tools";
 import { notFound } from "next/navigation";
 import { tools, toolMap, categoryMap, origin } from "../../../lib/registry";
 import Editor from "../../../components/Editor";
@@ -30,6 +32,22 @@ export default async function Page({ params }: Props) {
   const detail = toolBySlug(slug);
   const group = tools
     .filter((x) => x.category === t.category && x.slug !== slug)
+    .sort((a, b) =>
+      t.category === "image"
+        ? Number(
+            imageToolMap.get(b.slug)?.mode === imageToolMap.get(slug)?.mode,
+          ) -
+          Number(
+            imageToolMap.get(a.slug)?.mode === imageToolMap.get(slug)?.mode,
+          )
+        : 0,
+    )
+    .sort((a, b) =>
+      t.category === "pdf"
+        ? Number(pdfBySlug.get(b.slug)?.group === pdfBySlug.get(slug)?.group) -
+          Number(pdfBySlug.get(a.slug)?.group === pdfBySlug.get(slug)?.group)
+        : 0,
+    )
     .slice(0, 3);
   return (
     <div className="inner bound">
@@ -57,7 +75,11 @@ export default async function Page({ params }: Props) {
       </div>
       <p className="lead">{t.description}</p>
       <Track slug={slug} />
-      <Editor category={t.category} slug={slug} />
+      <Editor
+        category={t.category}
+        slug={slug}
+        engine={pdfBySlug.get(slug)?.engine}
+      />
       <section className="guide">
         <h2>Using {t.name}</h2>
         <p>

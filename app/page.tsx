@@ -18,7 +18,7 @@ export const metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   const chosen = [
     "merge-pdf",
-    "compress-image",
+    "remove-background",
     "json-formatter",
     "resize-image",
     "split-pdf",
@@ -81,7 +81,7 @@ export default function Home() {
               slug: "image-studio",
               name: "Image Studio",
               type: "IMAGE STUDIO",
-              desc: "Resize, compress and fine-tune your images in batches.",
+              desc: "Remove backgrounds, retouch photos and design with layers.",
               art: "image",
             },
           ].map((s, i) => (

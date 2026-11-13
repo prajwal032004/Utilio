@@ -11,12 +11,12 @@ const built = await build({
   stdin: {
     resolveDir: root,
     contents:
-      "import React from 'react';import {createRoot} from 'react-dom/client';import ImageEditor from './components/ImageEditor';import MediaEditor from './components/MediaEditor';const tool=location.pathname.slice(1);createRoot(document.getElementById('root')).render(tool==='image-studio'?<ImageEditor/>:<MediaEditor tool={tool}/>);",
+      "import React from 'react';import {createRoot} from 'react-dom/client';import ImageEditor from './components/ImageEditor';import MediaEditor from './components/MediaEditor';const tool=location.pathname.split('/').filter(Boolean)[0];createRoot(document.getElementById('root')).render(tool==='image-studio'?<ImageEditor/>:<MediaEditor tool={tool}/>);",
     loader: "tsx",
   },
 });
 const server = createServer(async (req, res) => {
-  if (["/image-studio", "/trim-audio", "/video-frame"].includes(req.url)) {
+  if (["/image-studio", "/trim-audio", "/video-frame"].includes(req.url.replace(/\/$/,""))) {
     res.setHeader("Content-Type", "text/html");
     res.end(
       '<html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UTLIO media editor integration tests</title><link rel="stylesheet" href="/test.css"><main id="root"></main><script src="/test.js"></script></html>',
@@ -32,6 +32,7 @@ const server = createServer(async (req, res) => {
     [
       "/image-engine/worker.mjs",
       "/image-engine/renderer.mjs",
+      "/image-engine/grade.mjs",
       "/image-engine/wav-worker.mjs",
       "/image-engine/wav.mjs",
     ].includes(req.url)

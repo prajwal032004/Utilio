@@ -1,0 +1,5 @@
+'use client';
+import {useEffect} from 'react';
+import {useRouter} from 'next/navigation';
+/** Keep the document fullscreen while navigating between static app routes. */
+export default function FullscreenLinks(){const router=useRouter();useEffect(()=>{const navigate=(event:MouseEvent)=>{if(!document.fullscreenElement&&!(document as Document&{webkitFullscreenElement?:Element}).webkitFullscreenElement)return;if(event.defaultPrevented||event.button||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;const link=event.target instanceof Element?event.target.closest('a[href]'):null;if(!(link instanceof HTMLAnchorElement)||link.hasAttribute('download')||link.target&&link.target!=='_self')return;const u=new URL(link.href);if(u.origin!==location.origin||!u.pathname.endsWith('/')||u.href===location.href||u.pathname===location.pathname&&u.hash)return;event.preventDefault();router.push(u.pathname+u.search+u.hash)};document.addEventListener('click',navigate);return()=>document.removeEventListener('click',navigate)},[router]);return null}

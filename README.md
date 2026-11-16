@@ -3,6 +3,10 @@
 > **100% Client-Side, Privacy-First Web Utilities & AI Media Studio**  
 > Over 1,540+ browser-based tools for PDFs, image editing, local AI enhancements, scientific conversions, developer utilities, and calculations. Zero data uploaded to any server.
 
+<p align="center">
+  <img src="./banner.jpg" alt="UTLIO Dashboard & Feature Showcase" width="100%" />
+</p>
+
 ---
 
 ## 🖥️ Website Interface Template & Layout Showcase

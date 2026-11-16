@@ -150,75 +150,8 @@ node tests/portrait-ai.mjs
 
 ---
 
-## 📦 Production Build & Deployment
+<div align="center">
 
-UTLIO compiles into a **100% static distribution** in the `out/` folder.
+### Made by Prajwal
 
-### 1. Build the Distribution
-```bash
-# Optional: Set your production canonical origin before building
-export NEXT_PUBLIC_SITE_URL="https://yourdomain.com"
-
-# Build all 1,540+ static routes and copy WASM/AI models
-npm run build
-```
-
-This generates the complete static site inside the **`out/`** directory.
-
-### 2. Preview Locally
-```bash
-node scripts/preview-static.mjs
-```
-Serves `out/` at `http://127.0.0.1:4187` matching production directory routing.
-
----
-
-## 🌐 Web Server Configuration Rules
-
-For maximum reliability in production, observe the following web server requirements:
-
-1. **Serve Over HTTPS:** Modern browser capabilities (Web Workers, Cache Storage API, Web Crypto, WebAssembly SIMD) require a secure context.
-2. **Directory Index Resolution:** Enable directory index files (`/tools/my-tool/` must serve `/tools/my-tool/index.html`).
-3. **DO NOT Universal-Rewrite to `/index.html`:** Every tool route is pre-rendered static HTML with dedicated OpenGraph and SEO tags. Do not treat UTLIO as a single-page SPA rewrite.
-4. **Caching Headers:**
-   * **Immutable Assets:** Cache `/_next/static/*`, `/ocr-assets/*`, and `/ai-models/*` with `Cache-Control: public, max-age=31536000, immutable`.
-   * **HTML & Service Worker:** Cache `*.html` and `sw.js` with `Cache-Control: no-cache, must-revalidate`.
-
-### Nginx Example Configuration
-```nginx
-server {
-    listen 443 ssl http2;
-    server_name yourdomain.com;
-
-    root /var/www/utlio/out;
-    index index.html;
-
-    # Immutable caching for hashed Next.js assets, WASM & AI models
-    location ~* ^/(_next/static|ocr-assets|ai-models|pdf-assets|portrait-engine)/ {
-        expires 1y;
-        add_header Cache-Control "public, max-age=31536000, immutable";
-    }
-
-    # Revalidation for Service Worker and HTML documents
-    location ~* \.(html|json)$|/sw\.js$ {
-        expires -1;
-        add_header Cache-Control "no-cache, must-revalidate";
-    }
-
-    # Clean directory index resolution
-    location / {
-        try_files $uri $uri/ =404;
-    }
-}
-```
-
-### Cloudflare Pages / Vercel / Netlify
-* **Build Command:** `npm run build`
-* **Output Directory:** `out`
-* **Framework Preset:** Next.js (Static Export)
-
----
-
-## 📄 License & Notices
-* Project source code is licensed under the repository's main terms.
-* Bundled AI models (U²-Net, ESPCN, MI-GAN) and font libraries maintain their respective open-source licenses. Refer to `out/third-party-notices.txt` for all third-party attributions.
+</div>

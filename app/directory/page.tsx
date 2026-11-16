@@ -1,13 +1,18 @@
 import { AdSlot } from "../../components/Consent";
-import Directory from "../../components/Directory";
+import DirectoryBrowser from "../../components/DirectoryBrowser";
 import { tools, categories } from "../../lib/registry";
 export const metadata = {
   title: "All tools and categories",
-  description: "Browse the alphabetical directory of browser-based utilities.",
+  description: "Browse the tool directory by category or search by name.",
   alternates: { canonical: "/directory/" },
 };
 export default function Page() {
-  const sorted = [...categories].sort((a, b) => a.name.localeCompare(b.name));
+  const counts = new Map<string, number>();
+  for (const tool of tools)
+    counts.set(tool.category, (counts.get(tool.category) || 0) + 1);
+  const sorted = categories
+    .map(({ slug, name }) => ({ slug, name, count: counts.get(slug) || 0 }))
+    .sort((a, b) => a.name.localeCompare(b.name, "en"));
   return (
     <div className="inner bound">
       <div className="breadcrumbs">
@@ -18,17 +23,18 @@ export default function Page() {
         {tools.length.toLocaleString("en-US")} tools across {categories.length}{" "}
         categories.
       </p>
-      <Directory initial={tools.slice(0, 24)} />
-      <h2 id="categories" className="subheading">
-        Categories A–Z
-      </h2>
-      <div className="categorylist">
-        {sorted.map((c) => (
-          <a key={c.slug} href={"/categories/" + c.slug + "/"}>
-            {c.name}
-          </a>
-        ))}
-      </div>
+      <DirectoryBrowser
+        categories={sorted}
+        initial={tools
+          .slice(0, 24)
+          .map(({ slug, name, description, category }) => ({
+            slug,
+            name,
+            description,
+            category,
+          }))}
+        total={tools.length}
+      />
       <AdSlot />
     </div>
   );

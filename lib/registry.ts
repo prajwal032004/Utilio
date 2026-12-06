@@ -93,4 +93,4 @@ export const toolMap = new Map(tools.map((t) => [t.slug, t]));
 export const categoryMap = new Map(categories.map((c) => [c.slug, c]));
 export const origin =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://utlio-local-studio.grainymars1.chatgpt.site";
+  "https://utilio-six.vercel.app";

@@ -1,10 +1,28 @@
-# UTLIO
+<p align="center">
+  <a href="https://utilio-six.vercel.app/">
+    <img src="./docs/banner.png" alt="UTLIO — Your everyday toolkit. 1,543 private browser tools for PDFs, images, local AI and conversions." width="100%" />
+  </a>
+</p>
 
-> **100% Client-Side, Privacy-First Web Utilities & AI Media Studio**  
-> Over 1,540+ browser-based tools for PDFs, image editing, local AI enhancements, scientific conversions, developer utilities, and calculations. Zero data uploaded to any server.
+<h1 align="center">UTLIO</h1>
 
 <p align="center">
-  <img src="./banner.jpg" alt="UTLIO Dashboard & Feature Showcase" width="100%" />
+  <b>100% client-side, privacy-first web utilities and AI media studio.</b><br/>
+  1,543 browser-based tools for PDFs, image editing, local AI, scientific conversions, developer utilities and calculations.<br/>
+  Nothing is uploaded to a server.
+</p>
+
+<p align="center">
+  <a href="https://utilio-six.vercel.app/"><img alt="Live site" src="https://img.shields.io/badge/live-utilio--six.vercel.app-7853ef?style=for-the-badge&logo=vercel&logoColor=white"></a>
+  <img alt="Tools" src="https://img.shields.io/badge/tools-1%2C543-211c33?style=for-the-badge">
+  <img alt="Privacy" src="https://img.shields.io/badge/uploads-zero-3fb6c9?style=for-the-badge">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-000?style=for-the-badge&logo=nextdotjs">
+</p>
+
+<p align="center">
+  <a href="https://utilio-six.vercel.app/"><b>Open UTLIO →</b></a> ·
+  <a href="https://utilio-six.vercel.app/directory/">Browse all tools</a> ·
+  <a href="#-more-free-tools-from-the-same-maker">More from the maker</a>
 </p>
 
 ---
@@ -147,6 +165,31 @@ node tests/ai-models-browser.mjs
 node tests/background-browser.mjs
 node tests/portrait-ai.mjs
 ```
+
+### Open Graph images & banners
+Every page ships its own 1200×630 social card (home, directory, 131 categories, 1,543 tools and the info pages), generated at build time by [`scripts/og.ts`](./scripts/og.ts):
+```bash
+npm run og       # regenerate out/og/** after next build (runs automatically in npm run build)
+npm run banner   # regenerate docs/banner.png and docs/social-preview.png
+```
+To use the GitHub social preview, upload `docs/social-preview.png` under **Settings → General → Social preview**.
+
+### Typography
+* **Manrope** and **DM Sans** for the interface.
+* **Instrument Serif** (Google Fonts) for italic accents in headlines.
+* **MyCustomFont**, Prajwal's own handwriting, for small lowercase notes. The font was made with [Font Studio](https://fontstudio-website.vercel.app/).
+
+---
+
+## 🧰 More free tools from the same maker
+
+If UTLIO is useful, these free tools work the same way: no account, no paywall and privacy first.
+
+| Tool | What it does | Use it when… |
+| --- | --- | --- |
+| **[Font Studio](https://fontstudio-website.vercel.app/)** | Turns a photo or scan of your handwriting into a real, installable font (TTF, OTF, WOFF, WOFF2). Includes glyph editing with Bézier curves, spacing, kerning and a font tester. Free, MIT-licensed, and processed on your device. | You want your own handwriting as a font for Word, Figma, Canva or a website. UTLIO's handwritten notes use a font made this way. |
+| **[Postcraft](https://postcraft-plum.vercel.app/)** | Composes well-designed emails from 14 hand-built templates (welcome, newsletter, invoice, password reset and more) with a live desktop and mobile preview, raw HTML and custom CSS. Sends through **your own** Gmail, Outlook, Yahoo, Zoho, iCloud, Fastmail or custom SMTP account. No tracking pixels or link rewriting. | You need to send a polished one-off email or newsletter without signing up for an email-marketing platform. |
+| **[Crawlora](https://crawlora-website.vercel.app/)** | A free, open-source SEO audit tool. Crawls up to 50 pages and runs 120+ checks across metadata, Open Graph, structured data, performance (Lighthouse), accessibility (axe-core, WCAG 2.2), security and AI-search readiness. Each finding comes with copy-ready fixes and a prioritised action plan. Also available as a CLI, a GitHub Action and an MCP server. | You've launched a site and want to know what to fix for search engines, social sharing and accessibility. |
 
 ---
 

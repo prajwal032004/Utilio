@@ -1,11 +1,15 @@
 import { AdSlot } from "../../components/Consent";
 import DirectoryBrowser from "../../components/DirectoryBrowser";
 import { tools, categories } from "../../lib/registry";
-export const metadata = {
-  title: "All tools and categories",
-  description: "Browse the tool directory by category or search by name.",
-  alternates: { canonical: "/directory/" },
-};
+import { pageMeta } from "../../lib/seo";
+export const metadata = pageMeta({
+  title: "All " + tools.length.toLocaleString("en-US") + " tools and categories",
+  description:
+    "Browse every UTLIO tool by category or search by name: PDF, image, AI, text, developer, maths and " +
+    categories.length + " conversion categories. Free and private.",
+  path: "/directory/",
+  image: "/og/directory.jpg",
+});
 export default function Page() {
   const counts = new Map<string, number>();
   for (const tool of tools)

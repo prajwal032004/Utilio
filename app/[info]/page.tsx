@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { siteInfo } from "../../lib/site-info";
 import { Consent } from "../../components/Consent";
+import { pageMeta } from "../../lib/seo";
 type Props = { params: Promise<{ info: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -9,11 +10,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { info } = await params,
     entry = siteInfo[info];
-  return {
-    title: entry?.title,
-    description: entry?.intro,
-    alternates: { canonical: "/" + info + "/" },
-  };
+  if (!entry) return {};
+  return pageMeta({
+    title: entry.title,
+    description: entry.intro,
+    path: "/" + info + "/",
+    image: "/og/pages/" + info + ".jpg",
+  });
 }
 export default async function Page({ params }: Props) {
   const { info } = await params,

@@ -152,6 +152,7 @@ export function Footer() {
       <div>
         <Brand />
         <span>Browser tools for everyday work.</span>
+        <span className="hand footnote">made by prajwal</span>
       </div>
       <nav>
         <Install />

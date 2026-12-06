@@ -2,6 +2,7 @@ import DeviceSettings from "../../components/DeviceSettings";
 export const metadata = {
   title: "Device settings",
   robots: { index: false },
+  alternates: { canonical: "/settings/" },
   description:
     "Manage browser preferences, theme, motion, recent tools, offline assets and consent.",
 };

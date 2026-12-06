@@ -1,6 +1,10 @@
 import Collections from "../../components/Collections";
 import Directory from "../../components/Directory";
-export const metadata = { title: "My toolkit", robots: { index: false } };
+export const metadata = {
+  title: "My toolkit",
+  robots: { index: false },
+  alternates: { canonical: "/collection/" },
+};
 export default function Page() {
   return (
     <div className="inner bound">

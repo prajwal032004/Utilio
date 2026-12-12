@@ -11,6 +11,7 @@ import "./style.css";
 import "./device.css";
 import Shell, { Footer } from "../components/Shell";
 import { origin, tools, categories } from "../lib/registry";
+import { makerSites } from "../lib/maker-sites";
 import { pageMeta, siteName, author, ld, abs } from "../lib/seo";
 
 // Prajwal's handwritten font. It only has lowercase a–z, so it is used for
@@ -101,11 +102,7 @@ const siteLd = {
       "@id": abs("/#creator"),
       name: author.name,
       url: abs("/about/"),
-      sameAs: [
-        "https://fontstudio-website.vercel.app/",
-        "https://postcraft-plum.vercel.app/",
-        "https://crawlora-website.vercel.app/",
-      ],
+      sameAs: makerSites.map((m) => m.href),
     },
     {
       "@type": "WebApplication",

@@ -1003,8 +1003,63 @@ footer .footnote {
 }
 .makergrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 14px;
+}
+.makergrid > * {
+  grid-column: span 2;
+}
+.makergrid > :nth-child(n + 4) {
+  grid-column: span 3;
+}
+.makertop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.makertop img,
+.footsites img {
+  flex: none;
+  object-fit: contain;
+}
+/* Keeps the dark favicons visible on the dark theme, following each shape. */
+html[data-theme="dark"] :is(.makertop, .footsites) img {
+  filter: drop-shadow(0 0 0.75px #ffffffb0) drop-shadow(0 0 0.75px #ffffff80);
+}
+.makertop .hand {
+  text-align: right;
+}
+footer {
+  flex-wrap: wrap;
+}
+footer .footsites {
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+/* The home page already shows these sites as full cards. */
+main:has(.home) + footer .footsites {
+  display: none;
+}
+.footsites a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.footsites a span {
+  display: grid;
+  line-height: 1.35;
+}
+.footsites b {
+  font-size: 13px;
+  color: var(--ink);
+}
+.footsites a:hover b {
+  color: var(--accent);
 }
 .makercard {
   display: grid;
@@ -1051,13 +1106,32 @@ footer .footnote {
 }
 @media (max-width: 900px) {
   .makergrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .makergrid > :nth-child(n) {
+    grid-column: auto;
+  }
+  .makergrid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .local i.hand {
     display: none;
   }
 }
 @media (max-width: 620px) {
+  .makergrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  footer .footsites {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    width: 100%;
+    gap: 14px 12px;
+  }
+  .footsites > span {
+    grid-column: 1 / -1;
+  }
   .heronote {
     font-size: 20px;
   }

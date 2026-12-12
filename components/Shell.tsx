@@ -7,6 +7,7 @@ import Install from "./Install";
 import Navigation from "./Navigation";
 import Brand from "./Brand";
 import { index, type Entry } from "../lib/local";
+import { makerSites } from "../lib/maker-sites";
 export function launchSearch() {
   window.dispatchEvent(new Event("utlio-search"));
 }
@@ -149,12 +150,24 @@ export default function Shell() {
 export function Footer() {
   return (
     <footer>
+      <nav className="footsites" aria-label="More free tools from the same maker">
+        <span>More from the maker</span>
+        {makerSites.map((m) => (
+          <a key={m.name} href={m.href} target="_blank" rel="noopener">
+            <img src={m.icon} alt="" width={28} height={28} loading="lazy" />
+            <span>
+              <b>{m.name}</b>
+              {m.short}
+            </span>
+          </a>
+        ))}
+      </nav>
       <div>
         <Brand />
         <span>Browser tools for everyday work.</span>
         <span className="hand footnote">made by prajwal</span>
       </div>
-      <nav>
+      <nav aria-label="Site">
         <Install />
         {["About", "Privacy", "Terms", "Contact", "Cookies", "Settings"].map(
           (n) => (

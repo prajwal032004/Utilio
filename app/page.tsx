@@ -14,6 +14,7 @@ import {
 import { HeroSearch } from "../components/Shell";
 import { FeaturedTools } from "../components/Cards";
 import { tools, toolMap, categories } from "../lib/registry";
+import { makerSites } from "../lib/maker-sites";
 export default function Home() {
   const chosen = [
     "merge-pdf",
@@ -163,30 +164,14 @@ export default function Home() {
           <span className="hand makernote">try these too</span>
         </div>
         <div className="makergrid">
-          {[
-            {
-              name: "Font Studio",
-              href: "https://fontstudio-website.vercel.app/",
-              note: "turn handwriting into a font",
-              desc: "Photograph your handwriting and get an installable TTF, OTF, WOFF or WOFF2 font. Edit glyphs, kerning and spacing. Free, open source and processed on your device.",
-            },
-            {
-              name: "Postcraft",
-              href: "https://postcraft-plum.vercel.app/",
-              note: "send beautiful email",
-              desc: "Compose polished emails from 14 hand-built templates with a live desktop and mobile preview, then send through your own Gmail, Outlook or SMTP account. No tracking pixels.",
-            },
-            {
-              name: "Crawlora",
-              href: "https://crawlora-website.vercel.app/",
-              note: "audit your seo",
-              desc: "A free, open-source SEO and website checker. Crawls up to 50 pages, runs 120+ checks and gives copy-ready fixes with a prioritised action plan.",
-            },
-          ].map((m) => (
+          {makerSites.map((m) => (
             <a key={m.name} className="makercard" href={m.href} target="_blank" rel="noopener">
-              <span className="hand">{m.note}</span>
+              <div className="makertop">
+                <img src={m.icon} alt="" width={44} height={44} loading="lazy" />
+                <span className="hand">{m.note}</span>
+              </div>
               <h3>
-                {m.name} <ArrowUpRight size={17} />
+                {m.name} <ArrowUpRight size={17} aria-hidden="true" />
               </h3>
               <p>{m.desc}</p>
             </a>
